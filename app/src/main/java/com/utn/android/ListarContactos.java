@@ -36,9 +36,7 @@ public class ListarContactos extends AppCompatActivity {
             return insets;
         });
         ListView lvContactos = findViewById(R.id.lvContactos);
-
         PersonaDAO personaDAO = new PersonaDAO(this);
-
         ArrayList<Persona> listaContactos = personaDAO.getAll();
         ArrayAdapter<Persona> adapter = new ArrayAdapter<>(
                 this,
@@ -47,7 +45,6 @@ public class ListarContactos extends AppCompatActivity {
         );
 
         lvContactos.setAdapter(adapter);
-
 // Detectar cuando seleccionan un contacto
         lvContactos.setOnItemClickListener((parent, view, position, id) -> {
 
@@ -79,13 +76,18 @@ public class ListarContactos extends AppCompatActivity {
     }
 
     private void mostrarDetalleContacto(Persona persona) {
-        String detalle = "ID: " + persona.getId()
-                + "\nNombre: " + persona.getNombre()
-                + "\nApellido: " + persona.getApellido()
-                + "\nEmail: " + persona.getEmail()
-                + "\nTeléfono: " + persona.getTelefono()
-                + "\nFecha nacimiento: " + persona.getFechaNacimiento();
-
+        String detalle =
+                "Nombre: " + persona.getNombre() + "\n" +
+                        "Apellido: " + persona.getApellido() + "\n" +
+                        "Telefono: " + persona.getTelefono() + "\n" +
+                        "Tipo telefono: " + persona.getTipoTelefono() + "\n" +
+                        "Email: " + persona.getEmail() + "\n" +
+                        "Tipo email: " + persona.getTipoEmail() + "\n" +
+                        "Direccion: " + persona.getDireccion() + "\n" +
+                        "Fecha de nacimiento: " + persona.getFechaNacimiento() + "\n" +
+                        "Estudios: " + persona.getNivelEstudios() + "\n" +
+                        "Intereses: " + persona.getIntereses() + "\n" +
+                        "Recibir informacion: " + (persona.isRecibeInfo() ? "Si" : "No");
         new AlertDialog.Builder(this)
                 .setTitle("Información del contacto")
                 .setMessage(detalle)
