@@ -68,8 +68,25 @@ public class FormularioContacto extends AppCompatActivity {
         etFechaNacimiento.setOnClickListener(v -> mostrarSelectorFecha());
 
 
+        cargarDatosPrueba();
     }
 
+    @SuppressLint("SetTextI18n")
+    private void cargarDatosPrueba() {
+
+        etNombre.setText("Sofía que tu no eres María");
+        etApellido.setText("Rauw");
+        etTelefono.setText("1123456789");
+
+        etEmail.setText("RauwAlejandro@gmail.com");
+
+        etDireccion.setText("Av. Argentina 123");
+        etFechaNacimiento.setText("15/05/2000");
+
+        // Seleccionar opciones de los Spinner
+        spTelefono.setSelection(0);
+        spEmail.setSelection(1);
+    }
 
     private void mostrarSelectorFecha() {
         Calendar c = Calendar.getInstance();
