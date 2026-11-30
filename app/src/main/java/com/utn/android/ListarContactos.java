@@ -12,8 +12,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import java.util.ArrayList;
 
@@ -24,6 +26,8 @@ import com.utn.android.entidades.Persona;
 //import com.utn.android.R;
 
 public class ListarContactos extends AppCompatActivity {
+
+    private TextView tvMensaje;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +41,15 @@ public class ListarContactos extends AppCompatActivity {
         });
         ListView lvContactos = findViewById(R.id.lvContactos);
         PersonaDAO personaDAO = new PersonaDAO(this);
-        ArrayList<Persona> listaContactos = personaDAO.getAll();
+        ArrayList<Persona> listaContactos = personaDAO.obtenerTodos();
+
+        tvMensaje = findViewById(R.id.tvMensaje);
+
+        if (listaContactos.isEmpty()) {
+            tvMensaje.setText("No hay contactos guardados.");
+            tvMensaje.setVisibility(View.VISIBLE);
+        }
+
         ArrayAdapter<Persona> adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_list_item_1,
@@ -90,6 +102,11 @@ public class ListarContactos extends AppCompatActivity {
                 .setTitle("Información del contacto")
                 .setMessage(detalle)
                 .setPositiveButton("Cerrar", null)
+                .setNegativeButton("Eliminar", (dialog, which) -> {
+                    PersonaDAO personaDAO = new PersonaDAO(this);
+                    personaDAO.eliminarPersona(persona.getId());
+                    recreate();
+                })
                 .show();
 
     }

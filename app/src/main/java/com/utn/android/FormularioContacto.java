@@ -1,6 +1,5 @@
 package com.utn.android;
 
-import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
@@ -19,7 +18,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.utn.android.datos.TipoContactoDAO;
 import com.utn.android.entidades.TipoContacto;
 
 import java.text.ParseException;
@@ -50,7 +48,11 @@ public class FormularioContacto extends AppCompatActivity {
             return insets;
         });
 
-        ArrayList<TipoContacto> listaTipoContacto = new TipoContactoDAO().getAll();
+        ArrayList<TipoContacto> listaTipoContacto = new ArrayList<>();
+        listaTipoContacto.add(new TipoContacto(1, "Casa"));
+        listaTipoContacto.add(new TipoContacto(2, "Trabajo"));
+        listaTipoContacto.add(new TipoContacto(3, "Móvil"));
+
         spEmail = findViewById(R.id.spEmail);
         cargarSpinnerTipoContacto(spEmail, listaTipoContacto);
         spTelefono = findViewById(R.id.spTelefono);

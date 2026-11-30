@@ -9,7 +9,7 @@ import com.utn.android.entidades.Persona;
 
 import java.util.ArrayList;
 
-public class PersonaDAO implements IDatos<Persona>{
+public class PersonaDAO {
 
    private AdminSQLiteOpenHelper admin;
 
@@ -17,8 +17,7 @@ public class PersonaDAO implements IDatos<Persona>{
         this.admin = new AdminSQLiteOpenHelper(context,"contactos", null, 1);
     }
 
-    @Override
-    public boolean insert(Persona obj) {
+    public boolean agregarPersona(Persona obj) {
         SQLiteDatabase baseDeDatos = admin.getWritableDatabase();
         ContentValues registro = new ContentValues();
         registro.put("nombre", obj.getNombre());
@@ -36,8 +35,7 @@ public class PersonaDAO implements IDatos<Persona>{
         baseDeDatos.close();
         return resultado != -1;
     }
-    @Override
-    public ArrayList<Persona> getAll() {
+    public ArrayList<Persona> obtenerTodos() {
         ArrayList<Persona> listaContactos = new ArrayList<Persona>();
         Cursor mcursor = null;
 
@@ -70,19 +68,12 @@ public class PersonaDAO implements IDatos<Persona>{
         BaseDeDatos.close();
         return listaContactos;
     }
-
-    @Override
-    public Persona getById(int id) {
-        return null;
-    }
-
-    @Override
-    public void update(Persona obj) {
-
-    }
-
-    @Override
-    public void delete(int id) {
-
+    public void eliminarPersona(int id) {
+        SQLiteDatabase bd = admin.getWritableDatabase();
+        try{
+            bd.delete("personas", "id = ?", new String[]{String.valueOf(id)});
+        }finally{
+            bd.close();
+        }
     }
 }

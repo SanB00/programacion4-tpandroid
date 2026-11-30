@@ -68,15 +68,20 @@ public class MasDatosContacto extends AppCompatActivity {
             if (verificar()) {
 
                 PersonaDAO dao = new PersonaDAO(this);
-                boolean guardado = dao.insert(objPersona);
+                boolean guardado = dao.agregarPersona(objPersona);
 
                 if (guardado) {
-                    error.setText("Contacto guardado correctamente");
+                    /*error.setText("Contacto guardado correctamente");
                     error.setTextColor(Color.GREEN);
                     error.setVisibility(View.VISIBLE);
                     btnGuardar.setEnabled(false);
+                    */
+
+                    Intent intent1 = new Intent(this, ListarContactos.class);
+                    startActivity(intent1);
+                    finish();
                 } else {
-                    error.setText("Error al guardar el contacto");
+                    error.setText("Error al guardar el contacto.");
                     error.setTextColor(Color.RED);
                     error.setVisibility(View.VISIBLE);
                 }
