@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">tpAndroidUTN</string>
+    <string name="campo_vacio">Debe completar el campo.</string>
 </resources>
