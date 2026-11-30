@@ -1,11 +1,3 @@
 <resources>
     <string name="app_name">tpAndroidUTN</string>
-    <string name="tvName_ES">Nombre</string>
-    <string name="tvName_EN">Name</string>
-    <string-array name="tipo_contacto">
-        <item>Casa</item>
-        <item>Trabajo</item>
-        <item>Móvil</item>
-    </string-array>
-
 </resources>

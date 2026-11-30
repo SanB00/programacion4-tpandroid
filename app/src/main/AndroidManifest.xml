@@ -14,7 +14,7 @@
         <activity
             android:name=".FormularioContacto"
             android:exported="true"
-            android:label="Ejercicio Controles"
+            android:label="EjercicioControles - Grupo 16"
             android:theme="@style/Theme.tpAndroidUTN"
             android:windowSoftInputMode="adjustResize" >
             <intent-filter>
@@ -32,7 +32,7 @@
             android:name=".MasDatosContacto"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
-            android:label="Ejercicio Controles" />
+            android:label="EjercicioControles" />
 
     </application>
 
