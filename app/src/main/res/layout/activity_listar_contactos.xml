@@ -7,6 +7,14 @@
     android:layout_height="match_parent"
     tools:context=".ListarContactos">
 
+    <TextView
+        android:id="@+id/tvMensaje"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        tools:layout_editor_absoluteX="12dp"
+        tools:layout_editor_absoluteY="3dp" />
+
     <ListView
         android:id="@+id/lvContactos"
         android:layout_width="0dp"
@@ -19,4 +27,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
+
 </androidx.constraintlayout.widget.ConstraintLayout>

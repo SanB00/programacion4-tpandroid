@@ -12,18 +12,19 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import java.util.ArrayList;
 
 import com.utn.android.datos.PersonaDAO;
 
 import com.utn.android.entidades.Persona;
-
-//import com.utn.android.R;
-
 public class ListarContactos extends AppCompatActivity {
+
+    private TextView tvMensaje;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,23 +37,20 @@ public class ListarContactos extends AppCompatActivity {
             return insets;
         });
         ListView lvContactos = findViewById(R.id.lvContactos);
-
         PersonaDAO personaDAO = new PersonaDAO(this);
+        ArrayList<Persona> listaContactos = personaDAO.obtenerTodos();
 
-        ArrayList<Persona> listaContactos = personaDAO.getAll();
-        ArrayAdapter<Persona> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                listaContactos
-        );
+        tvMensaje = findViewById(R.id.tvMensaje);
 
-        lvContactos.setAdapter(adapter);
+        if (listaContactos.isEmpty()) {
+            tvMensaje.setText("No hay contactos guardados.");
+            tvMensaje.setVisibility(View.VISIBLE);
+        }
 
-// Detectar cuando seleccionan un contacto
+        ArrayAdapter<Persona> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, listaContactos);
+        lvContactos.setAdapter(adapter);// Detectar cuando seleccionan un contacto
         lvContactos.setOnItemClickListener((parent, view, position, id) -> {
-
             Persona persona = listaContactos.get(position);
-
             mostrarDetalleContacto(persona);
         });
 
@@ -71,26 +69,20 @@ public class ListarContactos extends AppCompatActivity {
             startActivity(intent);
             return true;
         } else if (id == R.id.menu_listado) {
-            Intent intent = new Intent(this, ListarContactos.class);
-            startActivity(intent);
             return true;
         }
         return super.onOptionsItemSelected(item);
     }
 
     private void mostrarDetalleContacto(Persona persona) {
-        String detalle = "ID: " + persona.getId()
-                + "\nNombre: " + persona.getNombre()
-                + "\nApellido: " + persona.getApellido()
-                + "\nEmail: " + persona.getEmail()
-                + "\nTeléfono: " + persona.getTelefono()
-                + "\nFecha nacimiento: " + persona.getFechaNacimiento();
-
-        new AlertDialog.Builder(this)
-                .setTitle("Información del contacto")
-                .setMessage(detalle)
+        String detalle = "Nombre: " + persona.getNombre() + "\n" + "Apellido: " + persona.getApellido() + "\n" + "Telefono: " + persona.getTelefono() + "\n" + "Tipo telefono: " + persona.getTipoTelefono() + "\n" + "Email: " + persona.getEmail() + "\n" + "Tipo email: " + persona.getTipoEmail() + "\n" + "Direccion: " + persona.getDireccion() + "\n" + "Fecha de nacimiento: " + persona.getFechaNacimiento() + "\n" + "Estudios: " + persona.getNivelEstudios() + "\n" + "Intereses: " + persona.getIntereses() + "\n" + "Recibir informacion: " + (persona.isRecibeInfo() ? "Si" : "No");
+        new AlertDialog.Builder(this).setTitle("Información del contacto").setMessage(detalle)
                 .setPositiveButton("Cerrar", null)
-                .show();
+                .setNegativeButton("Eliminar", (dialog, which) -> {
+                    PersonaDAO personaDAO = new PersonaDAO(this);
+                    personaDAO.eliminarPersona(persona.getId());
+                    recreate();
+                }).show();
 
     }
 }

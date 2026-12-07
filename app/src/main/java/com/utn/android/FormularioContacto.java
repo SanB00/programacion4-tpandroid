@@ -51,6 +51,11 @@ public class FormularioContacto extends AppCompatActivity {
         });
 
         ArrayList<TipoContacto> listaTipoContacto = new TipoContactoDAO().getAll();
+        /*new ArrayList<>();
+        listaTipoContacto.add(new TipoContacto(1, "Casa"));
+        listaTipoContacto.add(new TipoContacto(2, "Trabajo"));
+        listaTipoContacto.add(new TipoContacto(3, "Móvil"));
+        */
         spEmail = findViewById(R.id.spEmail);
         cargarSpinnerTipoContacto(spEmail, listaTipoContacto);
         spTelefono = findViewById(R.id.spTelefono);
@@ -66,6 +71,7 @@ public class FormularioContacto extends AppCompatActivity {
         etFechaNacimiento = findViewById(R.id.etFechaNacimiento);
         etFechaNacimiento.setFocusable(false);
         etFechaNacimiento.setOnClickListener(v -> mostrarSelectorFecha());
+
 
         cargarDatosPrueba();
     }
@@ -89,13 +95,17 @@ public class FormularioContacto extends AppCompatActivity {
 
     private void mostrarSelectorFecha() {
         Calendar c = Calendar.getInstance();
-        new DatePickerDialog(this,
+
+        DatePickerDialog datePicker = new DatePickerDialog(this,
                 (view, anio, mes, dia) -> {
                     etFechaNacimiento.setText(String.format(Locale.getDefault(), "%02d/%02d/%04d", dia, mes + 1, anio));
                     etFechaNacimiento.setError(null);
                 },
                 c.get(Calendar.YEAR) - 18, c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)
-        ).show();
+        );
+
+        datePicker.getDatePicker().setMaxDate(Calendar.getInstance().getTimeInMillis());
+        datePicker.show();
     }
 
     private boolean esUnaFechaValida(String fecha) {
@@ -127,8 +137,6 @@ public class FormularioContacto extends AppCompatActivity {
         int id = item.getItemId();
 
         if (id == R.id.menu_agregar) {
-            Intent intent = new Intent(this, FormularioContacto.class);
-            startActivity(intent);
             return true;
         } else if (id == R.id.menu_listado) {
             Intent intent = new Intent(this, ListarContactos.class);
@@ -142,24 +150,37 @@ public class FormularioContacto extends AppCompatActivity {
         boolean valido = true;
 
         String nombre = etNombre.getText().toString().trim();
-        if (nombre.isEmpty() || !nombre.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")) {
+        if (nombre.isEmpty()) {
+            etNombre.setError(getString(R.string.campo_vacio));
+            valido = false;
+        } else if (!nombre.matches("^[\\p{L}\\p{M}]+(?:[ '\\u2019-][\\p{L}\\p{M}]+)*$")) {
             etNombre.setError("Ingrese un nombre valido");
             valido = false;
         }
 
         String apellido = etApellido.getText().toString().trim();
-        if (apellido.isEmpty() || !apellido.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")) {
+        if (apellido.isEmpty()) {
+            etApellido.setError(getString(R.string.campo_vacio));
+            valido = false;
+        } else if (!apellido.matches("^[\\p{L}\\p{M}]+(?:[ '\\u2019-][\\p{L}\\p{M}]+)*$")) {
             etApellido.setError("Ingrese un apellido valido");
             valido = false;
         }
 
         String telefono = etTelefono.getText().toString().trim();
-        if (!telefono.matches("^[0-9]+(-[0-9]+)*$")) {
+        if (telefono.isEmpty()) {
+            etTelefono.setError(getString(R.string.campo_vacio));
+            valido = false;
+        } else if (!telefono.matches("^[0-9]+(-[0-9]+)*$")) {
             etTelefono.setError("Ingrese un telefono valido");
             valido = false;
         }
 
         String email = etEmail.getText().toString().trim();
+        if (email.isEmpty()) {
+            etEmail.setError(getString(R.string.campo_vacio));
+            valido = false;
+        }
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             etEmail.setError("Ingrese un email valido");
             valido = false;
@@ -167,13 +188,13 @@ public class FormularioContacto extends AppCompatActivity {
 
         String direccion = etDireccion.getText().toString().trim();
         if (direccion.isEmpty()) {
-            etDireccion.setError("Ingrese una dirección valida");
+            etDireccion.setError(getString(R.string.campo_vacio));
             valido = false;
         }
 
         String fechaNac = etFechaNacimiento.getText().toString().trim();
         if (fechaNac.isEmpty()) {
-            etFechaNacimiento.setError("Ingrese una fecha de nacimiento");
+            etFechaNacimiento.setError(getString(R.string.campo_vacio));
             Toast.makeText(this, "Seleccione la fecha de nacimiento", Toast.LENGTH_SHORT).show();
             valido = false;
         } else if (!esUnaFechaValida(fechaNac)) {
@@ -199,6 +220,18 @@ public class FormularioContacto extends AppCompatActivity {
         intent.putExtra("direccion", etDireccion.getText().toString().trim());
         intent.putExtra("fechaNacimiento", etFechaNacimiento.getText().toString().trim());
         startActivity(intent);
+    }
+
+    private void limpiarFormulario() {
+        etNombre.setText("");
+        etApellido.setText("");
+        etTelefono.setText("");
+        etEmail.setText("");
+        etDireccion.setText("");
+        etFechaNacimiento.setText("");
+
+        spTelefono.setSelection(0);
+        spEmail.setSelection(0);
     }
 
 

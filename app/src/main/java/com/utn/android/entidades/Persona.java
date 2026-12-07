@@ -120,19 +120,6 @@ public class Persona {
 
     @Override
     public String toString() {
-        return "Persona{" +
-                "id=" + id +
-                ", nombre='" + nombre + '\'' +
-                ", apellido='" + apellido + '\'' +
-                ", telefono='" + telefono + '\'' +
-                ", tipoTelefono='" + tipoTelefono + '\'' +
-                ", email='" + email + '\'' +
-                ", tipoEmail='" + tipoEmail + '\'' +
-                ", direccion='" + direccion + '\'' +
-                ", fechaNacimiento='" + fechaNacimiento + '\'' +
-                ", nivelEstudios='" + nivelEstudios + '\'' +
-                ", intereses='" + intereses + '\'' +
-                ", recibeInfo=" + recibeInfo +
-                '}';
+        return nombre + " " + apellido + " - " + email;
     }
 }
