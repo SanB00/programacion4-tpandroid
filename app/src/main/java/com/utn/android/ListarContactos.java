@@ -22,9 +22,6 @@ import java.util.ArrayList;
 import com.utn.android.datos.PersonaDAO;
 
 import com.utn.android.entidades.Persona;
-
-//import com.utn.android.R;
-
 public class ListarContactos extends AppCompatActivity {
 
     private TextView tvMensaje;
@@ -50,18 +47,10 @@ public class ListarContactos extends AppCompatActivity {
             tvMensaje.setVisibility(View.VISIBLE);
         }
 
-        ArrayAdapter<Persona> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                listaContactos
-        );
-
-        lvContactos.setAdapter(adapter);
-// Detectar cuando seleccionan un contacto
+        ArrayAdapter<Persona> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, listaContactos);
+        lvContactos.setAdapter(adapter);// Detectar cuando seleccionan un contacto
         lvContactos.setOnItemClickListener((parent, view, position, id) -> {
-
             Persona persona = listaContactos.get(position);
-
             mostrarDetalleContacto(persona);
         });
 
@@ -86,28 +75,14 @@ public class ListarContactos extends AppCompatActivity {
     }
 
     private void mostrarDetalleContacto(Persona persona) {
-        String detalle =
-                "Nombre: " + persona.getNombre() + "\n" +
-                        "Apellido: " + persona.getApellido() + "\n" +
-                        "Telefono: " + persona.getTelefono() + "\n" +
-                        "Tipo telefono: " + persona.getTipoTelefono() + "\n" +
-                        "Email: " + persona.getEmail() + "\n" +
-                        "Tipo email: " + persona.getTipoEmail() + "\n" +
-                        "Direccion: " + persona.getDireccion() + "\n" +
-                        "Fecha de nacimiento: " + persona.getFechaNacimiento() + "\n" +
-                        "Estudios: " + persona.getNivelEstudios() + "\n" +
-                        "Intereses: " + persona.getIntereses() + "\n" +
-                        "Recibir informacion: " + (persona.isRecibeInfo() ? "Si" : "No");
-        new AlertDialog.Builder(this)
-                .setTitle("Información del contacto")
-                .setMessage(detalle)
+        String detalle = "Nombre: " + persona.getNombre() + "\n" + "Apellido: " + persona.getApellido() + "\n" + "Telefono: " + persona.getTelefono() + "\n" + "Tipo telefono: " + persona.getTipoTelefono() + "\n" + "Email: " + persona.getEmail() + "\n" + "Tipo email: " + persona.getTipoEmail() + "\n" + "Direccion: " + persona.getDireccion() + "\n" + "Fecha de nacimiento: " + persona.getFechaNacimiento() + "\n" + "Estudios: " + persona.getNivelEstudios() + "\n" + "Intereses: " + persona.getIntereses() + "\n" + "Recibir informacion: " + (persona.isRecibeInfo() ? "Si" : "No");
+        new AlertDialog.Builder(this).setTitle("Información del contacto").setMessage(detalle)
                 .setPositiveButton("Cerrar", null)
                 .setNegativeButton("Eliminar", (dialog, which) -> {
                     PersonaDAO personaDAO = new PersonaDAO(this);
                     personaDAO.eliminarPersona(persona.getId());
                     recreate();
-                })
-                .show();
+                }).show();
 
     }
 }

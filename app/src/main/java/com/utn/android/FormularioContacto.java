@@ -1,5 +1,6 @@
 package com.utn.android;
 
+import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
@@ -18,6 +19,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.utn.android.datos.TipoContactoDAO;
 import com.utn.android.entidades.TipoContacto;
 
 import java.text.ParseException;
@@ -48,11 +50,12 @@ public class FormularioContacto extends AppCompatActivity {
             return insets;
         });
 
-        ArrayList<TipoContacto> listaTipoContacto = new ArrayList<>();
+        ArrayList<TipoContacto> listaTipoContacto = new TipoContactoDAO().getAll();
+        /*new ArrayList<>();
         listaTipoContacto.add(new TipoContacto(1, "Casa"));
         listaTipoContacto.add(new TipoContacto(2, "Trabajo"));
         listaTipoContacto.add(new TipoContacto(3, "Móvil"));
-
+        */
         spEmail = findViewById(R.id.spEmail);
         cargarSpinnerTipoContacto(spEmail, listaTipoContacto);
         spTelefono = findViewById(R.id.spTelefono);
@@ -147,21 +150,19 @@ public class FormularioContacto extends AppCompatActivity {
         boolean valido = true;
 
         String nombre = etNombre.getText().toString().trim();
-        if (nombre.isEmpty()){
+        if (nombre.isEmpty()) {
             etNombre.setError(getString(R.string.campo_vacio));
             valido = false;
-        }
-        else if(!nombre.matches("^[\\p{L}\\p{M}]+(?:[ '\\u2019-][\\p{L}\\p{M}]+)*$")) {
+        } else if (!nombre.matches("^[\\p{L}\\p{M}]+(?:[ '\\u2019-][\\p{L}\\p{M}]+)*$")) {
             etNombre.setError("Ingrese un nombre valido");
             valido = false;
         }
 
         String apellido = etApellido.getText().toString().trim();
-        if(apellido.isEmpty()){
+        if (apellido.isEmpty()) {
             etApellido.setError(getString(R.string.campo_vacio));
             valido = false;
-        }
-        else if(!apellido.matches("^[\\p{L}\\p{M}]+(?:[ '\\u2019-][\\p{L}\\p{M}]+)*$")) {
+        } else if (!apellido.matches("^[\\p{L}\\p{M}]+(?:[ '\\u2019-][\\p{L}\\p{M}]+)*$")) {
             etApellido.setError("Ingrese un apellido valido");
             valido = false;
         }
@@ -170,8 +171,7 @@ public class FormularioContacto extends AppCompatActivity {
         if (telefono.isEmpty()) {
             etTelefono.setError(getString(R.string.campo_vacio));
             valido = false;
-        }
-        else if (!telefono.matches("^[0-9]+(-[0-9]+)*$")) {
+        } else if (!telefono.matches("^[0-9]+(-[0-9]+)*$")) {
             etTelefono.setError("Ingrese un telefono valido");
             valido = false;
         }
@@ -221,6 +221,7 @@ public class FormularioContacto extends AppCompatActivity {
         intent.putExtra("fechaNacimiento", etFechaNacimiento.getText().toString().trim());
         startActivity(intent);
     }
+
     private void limpiarFormulario() {
         etNombre.setText("");
         etApellido.setText("");
